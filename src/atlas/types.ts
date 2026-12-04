@@ -14,6 +14,8 @@ export interface Example {
   zh: string;
   /** 出处（书名 / 影视 / 语料）。可选：有就渲染成引文注。 */
   src?: string;
+  /** 例句来源分类，决定右上角标签；缺省时按序号推（0 日常 / 1 雅思）。 */
+  kind?: "daily" | "ielts" | "book" | "corpus";
 }
 
 /** 搭配例句：可以没有译文（语料原文），也不需要录音（缺录音时用设备语音）。 */

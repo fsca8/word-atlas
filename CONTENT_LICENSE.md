@@ -6,6 +6,19 @@
 
 Source code and UI design are under the [MIT License](LICENSE). Dependencies keep their own licenses; the Fraunces typeface is under the SIL Open Font License 1.1.
 
+## 第三方语料 / Third-party corpora
+
+部分补充例句（词条第 3 条起，以及搭配例句）来自下列公开语料，按各自授权使用：
+
+- **Project Gutenberg** —— 公有领域书籍原文。`src` 形如 `《书名》作者` 的例句属此类，原文见 <https://www.gutenberg.org>。
+- **Tatoeba** —— 例句语料，[CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/)，来源 <https://tatoeba.org>；
+  `src` 为 `Tatoeba 语料` 的例句属此类。中文译文取自 Tatoeba 的对照句，简繁不统一处统一转为简体。
+  修改方式：挑选、去重、简繁转换、与词条配对。
+
+Example sentences marked with a `src` field come from Project Gutenberg (public domain) or
+Tatoeba (CC BY 2.0 FR, <https://tatoeba.org>); modifications are limited to selection,
+de-duplication, script conversion and pairing with headwords.
+
 ## 词库内容、插画与录音 / Dataset, illustrations and recordings
 
 以下内容以 **[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)** 提供，在项目维护者能够授予的权利范围内：

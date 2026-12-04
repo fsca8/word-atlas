@@ -62,6 +62,7 @@ function applyPatch(entry, patch) {
     if (entry.ex.some((e) => exKey(e) === exKey(x))) continue;
     const item = { en: norm(x.en), zh: norm(x.zh || "") };
     if (x.src) item.src = norm(x.src);
+    if (x.kind) item.kind = x.kind;
     entry.ex.push(item);
     wordExamplesAdded++;
     changed = true;
@@ -74,6 +75,7 @@ function applyPatch(entry, patch) {
       const item = { en: norm(x.en) };
       if (x.zh) item.zh = norm(x.zh);
       if (x.src) item.src = norm(x.src);
+      if (x.kind) item.kind = x.kind;
       return item;
     });
     if (at >= 0) {
@@ -103,6 +105,7 @@ for (const [chunkNo, file] of byChunk) {
     const id = entry.id || String(entry.w || "").toLowerCase();
     const patch = patches[id] || patches[String(entry.w || "").toLowerCase()];
     if (!patch) continue;
+    patchedIds.add(String(id).toLowerCase());
     patchedIds.add(String(entry.w || "").toLowerCase());
     if (applyPatch(entry, patch)) changed = true;
   }
@@ -116,7 +119,7 @@ const dataset = readJson(DATASET);
 let datasetChanged = false;
 for (const entry of dataset) {
   const key = String(entry.w || "").toLowerCase();
-  const patch = patches[key];
+  const patch = patches[entry.id] || patches[key];
   if (!patch) continue;
   // 只应用一次：上面的 chunk 循环已经统计过计数，这里静默应用
   const before = { we: wordExamplesAdded, ce: colExamplesAdded };

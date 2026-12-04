@@ -122,8 +122,22 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
               {entry.ex.map((x, i) => (
                 <li key={i}>
                   {entry.ex.length > 1 && (
-                    <span className={`ex-tag ${i === 1 ? "is-ielts" : i > 1 && x.src ? "is-quote" : ""}`}>
-                      {i === 0 ? "日常" : i === 1 ? "雅思语境" : x.src ? "名句" : "拓展"}
+                    <span
+                      className={`ex-tag ${x.kind === "ielts" || (!x.kind && i === 1) ? "is-ielts" : ""} ${
+                        x.kind === "book" ? "is-quote" : x.kind === "corpus" ? "is-corpus" : ""
+                      }`}
+                    >
+                      {x.kind === "book"
+                        ? "名句"
+                        : x.kind === "corpus"
+                          ? "语料"
+                          : i === 0
+                            ? "日常"
+                            : i === 1
+                              ? "雅思语境"
+                              : x.src
+                                ? "名句"
+                                : "拓展"}
                     </span>
                   )}
                   <p className="ex-en" lang="en">
