@@ -1185,6 +1185,9 @@ code {
 .ex-tag.is-quote {
   color: var(--sky);
 }
+.ex-tag.is-corpus {
+  color: var(--sage-ink);
+}
 .relations {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
