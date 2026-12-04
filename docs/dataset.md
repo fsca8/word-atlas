@@ -10,8 +10,8 @@
 | `w` | string | 词头 |
 | `uk` / `us` | string | 英式 / 美式 IPA，带斜杠 |
 | `senses` | `{pos, zh, en}[]` | 1–3 个义项：词性、中文释义、简明英文释义 |
-| `ex` | `{en, zh}[]` | 两条原创例句：`ex[0]` 日常短句，`ex[1]` 雅思语境长句 |
-| `col` | string[] | 常用搭配，格式 `english｜中文` |
+| `ex` | `{en, zh, src?}[]` | 例句：`ex[0]` 日常短句，`ex[1]` 雅思语境长句；第 3 条起是补充例句（名句 / 拓展）。`src` 是可选出处（书名 / 影视 / 语料），有就渲染成引文注；`zh` 可以缺省 |
+| `col` | `(string \| {en, zh?, ex?})[]` | 常用搭配。紧凑串是 `english｜中文`；也可写成对象，`ex` 是该搭配自己的例句（`{en, zh?}[]`） |
 | `fam` | string[] | 词族，格式 `word (pos)` |
 | `syn` / `ant` | string[] | 近义 / 反义 |
 | `tip` | string | 一条中文用法或辨析提示 |
@@ -28,7 +28,9 @@
 - `index.json`：紧凑索引，`words` 中每行为 `[id, word, zh, ipa, cefrIndex, topicIndex, media]`。`media` 是位标记：`1` 插画、`2` 英音、`4` 美音、`8` 例句朗读。
 - `entries/<n>.json`：完整词条，每块 100 条，第 `n` 块对应索引中第 `n*100` 到 `n*100+99` 行。
 - `img/<id>.webp`（512px）、`thumb/<id>.webp`（256px）。
-- `audio/uk/<id>.mp3`、`audio/us/<id>.mp3`、`audio/ex/<id>.mp3`（`ex[0]` 的朗读）。
+- `audio/uk/<id>.mp3`、`audio/us/<id>.mp3`、`audio/ex/<id>.mp3`（`ex[0]`）、`audio/ex2/<id>.mp3`（`ex[1]`，部分词条有）。
+
+新增的第 3 条及以后的例句、以及搭配例句都没有预录音频，客户端用设备语音朗读。
 
 媒体覆盖情况以 `index.json` 的位标记为准，不要假设每个词都有全部文件。
 
