@@ -1136,6 +1136,55 @@ code {
   color: var(--ink-3);
   font-size: 12.5px;
 }
+
+/* 搭配自带例句（可选）：一条细虚线分隔，例句比词条正文小一档 */
+.collocations li {
+  align-content: start;
+}
+.collocations .col-examples {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px dashed var(--line-strong);
+  display: grid;
+  gap: 7px;
+}
+/* 嵌套的例句 li 不要继承外层搭配卡的卡片样式 */
+.collocations .col-examples li {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.collocations .col-ex {
+  margin: 0;
+  font: 400 14.5px/1.5 var(--serif);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.collocations .col-ex mark {
+  background: linear-gradient(transparent 58%, var(--mark) 58%);
+  color: inherit;
+  font-weight: 600;
+}
+.collocations .col-ex-zh {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.collocations .ex-speak {
+  vertical-align: -5px;
+  margin-left: 5px;
+}
+.ex-src {
+  margin-top: 6px;
+  font: italic 400 12.5px/1.45 var(--serif);
+  color: var(--ink-3);
+}
+.ex-tag.is-quote {
+  color: var(--sky);
+}
 .relations {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

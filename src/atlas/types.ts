@@ -12,7 +12,19 @@ export interface Sense {
 export interface Example {
   en: string;
   zh: string;
+  /** 出处（书名 / 影视 / 语料）。可选：有就渲染成引文注。 */
+  src?: string;
 }
+
+/** 搭配例句：可以没有译文（语料原文），也不需要录音（缺录音时用设备语音）。 */
+export interface PhraseExample {
+  en: string;
+  zh?: string;
+  src?: string;
+}
+
+/** 常用搭配：兼容旧的 "english｜中文" 紧凑串，也可带例句。 */
+export type Collocation = string | { en: string; zh?: string; ex?: PhraseExample[] };
 
 export interface Entry {
   id: string;
@@ -21,7 +33,7 @@ export interface Entry {
   us: string;
   senses: Sense[];
   ex: Example[];
-  col: string[];
+  col: Collocation[];
   fam: string[];
   syn: string[];
   ant: string[];
