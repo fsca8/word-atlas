@@ -40,13 +40,24 @@ for (let n = 0; n * index.chunk < index.count; n++) {
     if (!row || row[0] !== e.id) return fail(`chunk ${n} out of order at ${e.id}`);
     entries++;
     if (!Array.isArray(e.senses) || !e.senses.length || e.senses.some((s) => !s.zh)) fail(`no senses: ${e.id}`);
-    if (!Array.isArray(e.ex) || !e.ex.length || e.ex.some((x) => !x.en || !x.zh)) fail(`bad examples: ${e.id}`);
+    // 词条例句允许只有原文（引用名句时可以不带译文），但必须有 en
+    if (!Array.isArray(e.ex) || !e.ex.length || e.ex.some((x) => !x.en || (!x.zh && !x.src))) fail(`bad examples: ${e.id}`);
     examples += e.ex.length;
     if (e.ex.length < 2) warn.oneExample++;
     if (!e.uk && !e.us) warn.missingIpa++;
     const stem = e.w.toLowerCase().split(" ")[0].replace(/(e|y)$/, "").slice(0, 5);
     if (e.ex[0] && !e.ex[0].en.toLowerCase().includes(stem)) warn.headwordNotInExample++;
     for (const k of ["col", "fam", "syn", "ant"]) if (!Array.isArray(e[k])) fail(`${k} not array: ${e.id}`);
+    // 搭配：要么是 "english｜中文" 紧凑串，要么是 { en, zh?, ex? } 对象
+    for (const c of e.col) {
+      if (typeof c === "string") continue;
+      if (!c || typeof c.en !== "string" || !c.en.trim()) {
+        fail(`bad collocation: ${e.id}`);
+        continue;
+      }
+      if (c.ex !== undefined && (!Array.isArray(c.ex) || c.ex.some((x) => !x || typeof x.en !== "string" || !x.en.trim())))
+        fail(`bad collocation example: ${e.id}`);
+    }
   });
 }
 if (entries !== index.count) fail(`entries ${entries} != count ${index.count}`);

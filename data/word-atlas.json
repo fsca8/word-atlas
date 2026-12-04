@@ -23,11 +23,34 @@
    {
     "en": "Public libraries support lifelong learning by providing free access to books, digital resources, and quiet study spaces.",
     "zh": "公共图书馆通过免费提供书籍、数字资源和安静的学习空间来支持终身学习。"
+   },
+   {
+    "en": "He snatched the book from me and replaced it hastily on its shelf, muttering that if one brick was removed the whole library was liable to collapse.",
+    "zh": "他把书从我手里一把夺过去，匆匆放回书架，一边嘟囔着说：要是少了一块砖，整座图书馆就会塌。",
+    "src": "《了不起的盖茨比》F. Scott Fitzgerald, 1925"
    }
   ],
   "col": [
-   "public library｜公共图书馆",
-   "library card｜借书证",
+   {
+    "en": "public library",
+    "zh": "公共图书馆",
+    "ex": [
+     {
+      "en": "The city's public library runs free reading groups for adults.",
+      "zh": "市立公共图书馆为成年人开设免费读书会。"
+     }
+    ]
+   },
+   {
+    "en": "library card",
+    "zh": "借书证",
+    "ex": [
+     {
+      "en": "You need a library card to borrow audiobooks online.",
+      "zh": "在线借有声书需要一张借书证。"
+     }
+    ]
+   },
    "digital library｜数字图书馆",
    "library resources｜图书馆资源"
   ],
@@ -86263,9 +86286,36 @@
    }
   ],
   "col": [
-   "a busy schedule｜繁忙的日程",
-   "on schedule｜按计划时间",
-   "ahead of schedule｜提前",
+   {
+    "en": "a busy schedule",
+    "zh": "繁忙的日程",
+    "ex": [
+     {
+      "en": "Even with a busy schedule, she reads for twenty minutes a day.",
+      "zh": "即便日程排得满满，她每天也读二十分钟书。"
+     }
+    ]
+   },
+   {
+    "en": "on schedule",
+    "zh": "按计划时间",
+    "ex": [
+     {
+      "en": "The bridge opened on schedule despite the storms.",
+      "zh": "尽管有暴风雨，大桥仍按计划通车。"
+     }
+    ]
+   },
+   {
+    "en": "ahead of schedule",
+    "zh": "提前",
+    "ex": [
+     {
+      "en": "The vaccine trial finished two months ahead of schedule.",
+      "zh": "疫苗试验比计划提前两个月完成。"
+     }
+    ]
+   },
    "schedule a meeting｜安排会议"
   ],
   "fam": [
@@ -97692,10 +97742,28 @@
    }
   ],
   "col": [
-   "the current situation｜当前形势",
+   {
+    "en": "the current situation",
+    "zh": "当前形势",
+    "ex": [
+     {
+      "en": "Analysts remain cautious about the current situation in the housing market.",
+      "zh": "分析师对楼市当前形势仍持谨慎态度。"
+     }
+    ]
+   },
    "current affairs｜时事",
    "a strong current｜强劲水流",
-   "electric current｜电流"
+   {
+    "en": "electric current",
+    "zh": "电流",
+    "ex": [
+     {
+      "en": "A thin wire overheats when the electric current is too strong.",
+      "zh": "电流过强时细导线会过热。"
+     }
+    ]
+   }
   ],
   "fam": [
    "currently (adv.)"
@@ -106584,12 +106652,44 @@
    {
     "en": "Governments must deal with housing shortages by supporting affordable construction and improving public transport links.",
     "zh": "政府必须通过支持可负担住房建设和改善公共交通连接来应对住房短缺。"
+   },
+   {
+    "en": "I understood that he meant a great deal more than that.",
+    "zh": "我明白他这话的分量远不止字面这些。",
+    "src": "《了不起的盖茨比》F. Scott Fitzgerald, 1925"
    }
   ],
   "col": [
-   "make a deal｜达成交易",
-   "deal with a problem｜处理问题",
-   "a great deal of｜大量的",
+   {
+    "en": "make a deal",
+    "zh": "达成交易",
+    "ex": [
+     {
+      "en": "They made a deal to share the research costs.",
+      "zh": "他们达成协议，共同承担研究费用。"
+     }
+    ]
+   },
+   {
+    "en": "deal with a problem",
+    "zh": "处理问题",
+    "ex": [
+     {
+      "en": "The city is still working out how to deal with the problem of e-waste.",
+      "zh": "这座城市仍在想办法处理电子垃圾问题。"
+     }
+    ]
+   },
+   {
+    "en": "a great deal of",
+    "zh": "大量的",
+    "ex": [
+     {
+      "en": "The report took a great deal of time to compile.",
+      "zh": "这份报告花了大量时间才编好。"
+     }
+    ]
+   },
    "deal cards｜发牌"
   ],
   "fam": [
@@ -230822,10 +230922,37 @@
    }
   ],
   "col": [
-   "meet a deadline｜按期完成",
-   "miss a deadline｜错过截止期限",
+   {
+    "en": "meet a deadline",
+    "zh": "按期完成",
+    "ex": [
+     {
+      "en": "The team worked late for a week to meet the deadline.",
+      "zh": "团队加了一周的班才赶上截止期限。"
+     }
+    ]
+   },
+   {
+    "en": "miss a deadline",
+    "zh": "错过截止期限",
+    "ex": [
+     {
+      "en": "Missing a deadline can cost you the whole contract.",
+      "zh": "错过截止期限可能让你丢掉整份合同。"
+     }
+    ]
+   },
    "extend a deadline｜延长截止期限",
-   "a tight deadline｜紧迫的截止期限"
+   {
+    "en": "a tight deadline",
+    "zh": "紧迫的截止期限",
+    "ex": [
+     {
+      "en": "Working to a tight deadline sharpens your priorities.",
+      "zh": "在紧迫的截止期限下工作，反而能帮你理清优先级。"
+     }
+    ]
+   }
   ],
   "fam": [],
   "syn": [

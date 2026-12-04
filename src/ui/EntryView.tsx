@@ -1,7 +1,7 @@
 import { Bookmark, BookmarkCheck, Lightbulb, Share2 } from "lucide-react";
 import type { Entry, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
-import { splitHighlight, splitPair } from "../lib/text";
+import { parseCollocation, splitHighlight } from "../lib/text";
 import { formatInterval, isMastered } from "../store/srs";
 import { toggleBookmark, useStore } from "../store/store";
 import { Illustration } from "./Illustration";
@@ -121,12 +121,17 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
             <ul className="examples">
               {entry.ex.map((x, i) => (
                 <li key={i}>
-                  {entry.ex.length > 1 && <span className={`ex-tag ${i ? "is-ielts" : ""}`}>{i ? "雅思语境" : "日常"}</span>}
+                  {entry.ex.length > 1 && (
+                    <span className={`ex-tag ${i === 1 ? "is-ielts" : i > 1 && x.src ? "is-quote" : ""}`}>
+                      {i === 0 ? "日常" : i === 1 ? "雅思语境" : x.src ? "名句" : "拓展"}
+                    </span>
+                  )}
                   <p className="ex-en" lang="en">
                     <Highlight text={x.en} word={entry.w} />
                     <Speak url={exUrls[i] ?? null} text={x.en} accent={i === 1 && exUrls[1] ? "us" : accent} size="sm" className="ex-speak" />
                   </p>
-                  <p className="ex-zh">{x.zh}</p>
+                  {x.zh && <p className="ex-zh">{x.zh}</p>}
+                  {x.src && <p className="ex-src">{x.src}</p>}
                 </li>
               ))}
             </ul>
@@ -138,11 +143,25 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
             <h3 className="eyebrow">常用搭配</h3>
             <ul className="collocations">
               {entry.col.map((c) => {
-                const { en, zh } = splitPair(c);
+                const { en, zh, ex } = parseCollocation(c);
                 return (
-                  <li key={c}>
+                  <li key={en}>
                     <span lang="en">{en}</span>
                     {zh && <small>{zh}</small>}
+                    {ex.length > 0 && (
+                      <ul className="col-examples">
+                        {ex.map((x, i) => (
+                          <li key={i}>
+                            <p className="col-ex" lang="en">
+                              <Highlight text={x.en} word={en} />
+                              <Speak url={null} text={x.en} accent={accent} size="sm" className="ex-speak" />
+                            </p>
+                            {x.zh && <p className="col-ex-zh">{x.zh}</p>}
+                            {x.src && <p className="ex-src">{x.src}</p>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 );
               })}

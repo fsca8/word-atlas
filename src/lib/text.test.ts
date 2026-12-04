@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { gap, hashSeed, normalize, shuffle, splitHighlight, splitPair } from "./text";
+import { gap, hashSeed, normalize, parseCollocation, shuffle, splitHighlight, splitPair } from "./text";
 
 test("highlights the headword and common inflections", () => {
   assert.deepEqual(splitHighlight("Training with a friend motivates me.", "motivate")?.[1], "motivates");
@@ -22,6 +22,14 @@ test("gaps the sentence for cloze questions", () => {
 test("normalizes typography from mobile keyboards", () => {
   assert.equal(normalize("  Don’t  "), "don't");
   assert.deepEqual(splitPair("in principle｜原则上"), { en: "in principle", zh: "原则上" });
+
+  // 搭配既有旧紧凑串，也有带例句的对象形式
+  assert.deepEqual(parseCollocation("in principle｜原则上"), { en: "in principle", zh: "原则上", ex: [] });
+  assert.deepEqual(
+    parseCollocation({ en: "make a deal", zh: "达成交易", ex: [{ en: "They made a deal.", zh: "他们成交了。" }, { en: "" }] }),
+    { en: "make a deal", zh: "达成交易", ex: [{ en: "They made a deal.", zh: "他们成交了。" }] },
+  );
+  assert.deepEqual(parseCollocation({ en: " on schedule " }).ex, []);
 });
 
 test("shuffle distributes every answer evenly across four positions", () => {
