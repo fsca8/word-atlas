@@ -4,6 +4,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles/app.css";
+// 云端同步（PFM WebDAV）：整块功能在 src/sync/ 里，删掉这行 import 即回到上游行为。
+import "./sync";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
