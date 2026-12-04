@@ -51,6 +51,7 @@ index.words.forEach((row, order) => {
 });
 
 let wordExamplesAdded = 0;
+let wordExamplesUpdated = 0;
 let colExamplesAdded = 0;
 const unknownWords = [];
 
@@ -59,7 +60,28 @@ function applyPatch(entry, patch) {
   let changed = false;
   for (const x of patch.ex || []) {
     if (!x || !x.en) continue;
-    if (entry.ex.some((e) => exKey(e) === exKey(x))) continue;
+    const same = entry.ex.find((e) => exKey(e) === exKey(x));
+    if (same) {
+      // 同句已经并入过：只补缺的字段（例如后补的中文译文），不动已有内容
+      let filled = false;
+      if (x.zh && !same.zh) {
+        same.zh = norm(x.zh);
+        filled = true;
+      }
+      if (x.src && !same.src) {
+        same.src = norm(x.src);
+        filled = true;
+      }
+      if (x.kind && !same.kind) {
+        same.kind = x.kind;
+        filled = true;
+      }
+      if (filled) {
+        wordExamplesUpdated++;
+        changed = true;
+      }
+      continue;
+    }
     const item = { en: norm(x.en), zh: norm(x.zh || "") };
     if (x.src) item.src = norm(x.src);
     if (x.kind) item.kind = x.kind;
@@ -122,9 +144,10 @@ for (const entry of dataset) {
   const patch = patches[entry.id] || patches[key];
   if (!patch) continue;
   // 只应用一次：上面的 chunk 循环已经统计过计数，这里静默应用
-  const before = { we: wordExamplesAdded, ce: colExamplesAdded };
+  const before = { we: wordExamplesAdded, wu: wordExamplesUpdated, ce: colExamplesAdded };
   if (applyPatch(entry, patch)) datasetChanged = true;
   wordExamplesAdded = before.we;
+  wordExamplesUpdated = before.wu;
   colExamplesAdded = before.ce;
 }
 
@@ -138,7 +161,10 @@ const countExamples = () =>
 const totalAfter = countExamples() + wordExamplesAdded;
 
 const changes = [];
-if (touched.size) changes.push(`${touched.size} 个词条分片（新增 ${wordExamplesAdded} 条词条例句、${colExamplesAdded} 条搭配例句）`);
+if (touched.size)
+  changes.push(
+    `${touched.size} 个词条分片（新增 ${wordExamplesAdded} 条词条例句、补全 ${wordExamplesUpdated} 条、搭配例句 ${colExamplesAdded} 条）`,
+  );
 if (datasetChanged) changes.push("data/word-atlas.json");
 if (totalAfter !== index.examples) changes.push(`index.json examples: ${index.examples} → ${totalAfter}`);
 
