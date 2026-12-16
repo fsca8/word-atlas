@@ -5,6 +5,7 @@ import { useAtlas } from "../atlas/context";
 import type { WordRef } from "../atlas/types";
 import { morphFrom } from "../lib/motion";
 import { go, openWord, type Route } from "../lib/router";
+import { ipaFor } from "../lib/text";
 import { isMastered } from "../store/srs";
 import { useStore } from "../store/store";
 import { Illustration } from "../ui/Illustration";
@@ -393,7 +394,7 @@ function VirtualList({
             <span className="row-word" lang="en">
               {w.word}
             </span>
-            <span className="row-ipa ipa">{w.ipa}</span>
+            <span className="row-ipa ipa">{ipaFor({ uk: w.ipa, us: w.ipaUs }, accent)}</span>
             <span className="row-zh">{w.zh}</span>
             <span
               className={`row-dot ${card ? (card.st === 2 && card.s >= 21 ? "is-mastered" : "is-learning") : ""}`}

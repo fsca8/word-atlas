@@ -1,7 +1,7 @@
 export type Accent = "uk" | "us";
 
-/** Compact row from atlas/index.json: [id, word, zh, ipa, cefr, topic, media]. */
-export type IndexRow = [string, string, string, string, number, number, number];
+/** Compact row from atlas/index.json: [id, word, zh, ipa, cefr, topic, media, ipaUs]. */
+export type IndexRow = [string, string, string, string, number, number, number, string?];
 
 export interface Sense {
   pos: string;
@@ -56,7 +56,10 @@ export interface WordRef {
   id: string;
   word: string;
   zh: string;
+  /** Preferred transcription (UK when the entry has one). */
   ipa: string;
+  /** US transcription when it differs from `ipa`, otherwise empty. */
+  ipaUs?: string;
   cefr: number;
   topic: number;
   media: number;

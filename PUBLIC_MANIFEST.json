@@ -1,6 +1,6 @@
 {
 "files": 37725,
-"bytes": 712181554,
+"bytes": 712248474,
 "items": [
 {
 "path": ".github/workflows/check.yml",
@@ -151544,8 +151544,8 @@
 },
 {
 "path": "public/atlas/index.json",
-"bytes": 510383,
-"sha256": "514b9eb3b257511d6823eadd27a03f9cfa33f4bb5629236820f558cbda5de37d"
+"bytes": 577303,
+"sha256": "2627f3ffe4dfe1905665a8ae48e4e9318b44bcded1b21fe0b6c38f8ce82c146b"
 },
 {
 "path": "public/atlas/thumb/a-m.webp",

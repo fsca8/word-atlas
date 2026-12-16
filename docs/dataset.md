@@ -25,7 +25,7 @@
 
 ## 网页数据 `public/atlas/`
 
-- `index.json`：紧凑索引，`words` 中每行为 `[id, word, zh, ipa, cefrIndex, topicIndex, media]`。`media` 是位标记：`1` 插画、`2` 英音、`4` 美音、`8` 例句朗读。
+- `index.json`：紧凑索引，`words` 中每行为 `[id, word, zh, ipa, cefrIndex, topicIndex, media, ipaUs]`。`ipa` 是英式音标（只有美式时给美式）；`ipaUs` 只在美式与 `ipa` 不同时给出，否则为空串；`media` 是位标记：`1` 插画、`2` 英音、`4` 美音、`8` 例句朗读。
 - `entries/<n>.json`：完整词条，每块 100 条，第 `n` 块对应索引中第 `n*100` 到 `n*100+99` 行。
 - `img/<id>.webp`（512px）、`thumb/<id>.webp`（256px）。
 - `audio/uk/<id>.mp3`、`audio/us/<id>.mp3`、`audio/ex/<id>.mp3`（`ex[0]`）、`audio/ex2/<id>.mp3`（`ex[1]`，部分词条有）。
