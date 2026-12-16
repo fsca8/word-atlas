@@ -80,3 +80,8 @@ export function parseCollocation(c: Collocation): { en: string; zh: string; ex: 
 }
 
 export const plural = (n: number) => n.toLocaleString("en-US");
+
+/** The phonetic transcription for the chosen accent, falling back to the other one. */
+export function ipaFor(e: { uk: string; us: string }, accent: "uk" | "us") {
+  return (accent === "us" ? e.us || e.uk : e.uk || e.us) ?? "";
+}

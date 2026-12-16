@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { gap, hashSeed, normalize, parseCollocation, shuffle, splitHighlight, splitPair } from "./text";
+import { gap, hashSeed, ipaFor, normalize, parseCollocation, shuffle, splitHighlight, splitPair } from "./text";
 
 test("highlights the headword and common inflections", () => {
   assert.deepEqual(splitHighlight("Training with a friend motivates me.", "motivate")?.[1], "motivates");
@@ -41,4 +41,14 @@ test("shuffle distributes every answer evenly across four positions", () => {
   for (const row of counts) for (const count of row) assert.ok(count > 9500 && count < 10500, String(count));
   assert.deepEqual(values, [0, 1, 2, 3]);
   assert.deepEqual(shuffle(values, 42), shuffle(values, 42));
+});
+
+test("picks the phonetic that matches the chosen accent", () => {
+  const entry = { uk: "/ˈlaɪbrəri/", us: "/ˈlaɪbreri/" };
+  assert.equal(ipaFor(entry, "uk"), "/ˈlaɪbrəri/");
+  assert.equal(ipaFor(entry, "us"), "/ˈlaɪbreri/");
+  // 缺一种口音的条目退回另一种，不能空着
+  assert.equal(ipaFor({ uk: "/wɜːd/", us: "" }, "us"), "/wɜːd/");
+  assert.equal(ipaFor({ uk: "", us: "/wɝd/" }, "uk"), "/wɝd/");
+  assert.equal(ipaFor({ uk: "", us: "" }, "us"), "");
 });
