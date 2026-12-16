@@ -45,6 +45,8 @@ for (let n = 0; n * index.chunk < index.count; n++) {
     examples += e.ex.length;
     if (e.ex.length < 2) warn.oneExample++;
     if (!e.uk && !e.us) warn.missingIpa++;
+    const wantUs = e.us && e.us !== row[3] ? e.us : "";
+    if ((row[7] ?? "") !== wantUs) fail(`ipa_us mismatch: ${e.id}`);
     const stem = e.w.toLowerCase().split(" ")[0].replace(/(e|y)$/, "").slice(0, 5);
     if (e.ex[0] && !e.ex[0].en.toLowerCase().includes(stem)) warn.headwordNotInExample++;
     for (const k of ["col", "fam", "syn", "ant"]) if (!Array.isArray(e[k])) fail(`${k} not array: ${e.id}`);
