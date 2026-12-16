@@ -1,7 +1,7 @@
 import { Bookmark, BookmarkCheck, Lightbulb, Share2 } from "lucide-react";
 import type { Entry, WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
-import { parseCollocation, splitHighlight } from "../lib/text";
+import { ipaFor, parseCollocation, splitHighlight } from "../lib/text";
 import { formatInterval, isMastered } from "../store/srs";
 import { toggleBookmark, useStore } from "../store/store";
 import { Illustration } from "./Illustration";
@@ -27,7 +27,7 @@ export function Pronounce({ entry, refw }: { entry: Entry; refw: WordRef | Entry
   const both = entry.uk && entry.us && entry.uk !== entry.us;
   const items: ["uk" | "us", string, string][] = both
     ? [["uk", "英", entry.uk], ["us", "美", entry.us]]
-    : [[accent, accent === "uk" ? "英" : "美", entry.uk || entry.us]];
+    : [[accent, accent === "uk" ? "英" : "美", ipaFor(entry, accent)]];
   if (!both && items[0][2] === "") return null;
   return (
     <div className="pron">

@@ -6,7 +6,7 @@ import { play, stopAudio } from "../lib/audio";
 import { burst } from "../lib/burst";
 import { cue } from "../lib/sound";
 import { go } from "../lib/router";
-import { gap, normalize } from "../lib/text";
+import { gap, ipaFor, normalize } from "../lib/text";
 import { answer, advance, buildSession, gradeFor, sessionStats } from "../store/session";
 import { Rating } from "../store/srs";
 import { store, useStore, type ActiveSession, type QuizKind, type Step } from "../store/store";
@@ -189,7 +189,7 @@ function Quiz({ step, session }: { step: Step & { kind: QuizKind }; session: Act
             <h2 className="headword" lang="en">
               {entry.w}
             </h2>
-            <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} label={<span className="ipa">{settings.accent === "us" ? entry.us || entry.uk : entry.uk || entry.us}</span>} />
+            <Speak url={atlas.audio(entry, settings.accent)} text={entry.w} accent={settings.accent} label={<span className="ipa">{ipaFor(entry, settings.accent)}</span>} />
           </div>
         )}
         {step.kind === "picture" && (
@@ -334,6 +334,7 @@ function SpellInput({ entry, pending, hints, onHint, onSubmit }: { entry: Entry;
 
 function Feedback({ entry, refw, correct, onNext }: { entry: Entry; refw: WordRef; correct: boolean; onNext: () => void }) {
   const atlas = useAtlas();
+  const accent = useStore((s) => s.settings.accent);
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => btn.current?.focus({ preventScroll: true }), []);
   return (
@@ -344,7 +345,7 @@ function Feedback({ entry, refw, correct, onNext }: { entry: Entry; refw: WordRe
           <p className="feedback-verdict">{correct ? "答对了" : "没关系，记住它"}</p>
           <p className="feedback-word">
             <b lang="en">{entry.w}</b>
-            <span className="ipa">{entry.uk || entry.us}</span>
+            <span className="ipa">{ipaFor(entry, accent)}</span>
           </p>
           <p className="feedback-zh">
             {entry.senses
